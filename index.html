@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@1&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center;
+            color: #d4af37; font-family: 'Cairo', sans-serif; overflow: hidden;
+        }
+        
+        /* البطاقة */
+        .card {
+            padding: 40px; border: 1px solid #d4af37; border-radius: 20px;
+            background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(10px);
+            text-align: center; width: 80%; max-width: 500px;
+        }
+
+        /* حركة ظهور النصوص وتلاشيها */
+        .fade-text {
+            animation: fadeInOut 6s infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; transform: translateY(20px); }
+            20%, 80% { opacity: 1; transform: translateY(0); }
+        }
+
+        .names { font-size: 50px; color: #fff; margin: 10px 0; font-family: 'Amiri', serif; }
+        .details { font-size: 20px; margin-top: 20px; color: #d4af37; }
+        
+        button {
+            margin-top: 30px; padding: 12px 30px; cursor: pointer;
+            background: transparent; color: #d4af37; border: 1px solid #d4af37;
+            border-radius: 30px; transition: 0.3s;
+        }
+        button:hover { background: #d4af37; color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="fade-text">
+        <div style="font-family: 'Amiri'; font-size: 20px; color: #fff;">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا"</div>
+    </div>
+    
+    <div class="names">Ali & Hanan</div>
+    
+    <div class="fade-text" style="animation-delay: 2s;">
+        <p>We are honored to invite you to our wedding</p>
+        <div class="details">
+            📍 Layaly Hall<br>
+            📅 July 17, 2026 | 🕘 9:00 PM
+        </div>
+    </div>
+
+    <button id="musicBtn" onclick="toggleMusic()">🎵 تشغيل الموسيقى</button>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function toggleMusic() {
+        const music = document.getElementById('music');
+        const btn = document.getElementById('musicBtn');
+        if (music.paused) {
+            music.play();
+            btn.textContent = "⏸ إيقاف الموسيقى";
+        } else {
+            music.pause();
+            btn.textContent = "🎵 تشغيل الموسيقى";
+        }
+    }
+</script>
+</body>
+</html>
